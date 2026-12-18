@@ -1,0 +1,19 @@
+[pack]
+name = "design"
+version = "1"
+description = "The approved look can't drift: every token written down, look changes signed off in docs/DESIGN.md, no board numbers in code."
+
+# Applicability: a UI repo with a design record, in docs/ or at the repo root.
+applies_when = "docs/DESIGN.md or DESIGN.md"
+
+[[checks]]
+file     = "design_lock.py"          # reads .design-lock.toml (tokens, canvas, look)
+severity = "fail"
+needs    = "docs/DESIGN.md or DESIGN.md"
+
+[[checks]]
+file     = "no_design_history.py"
+severity = "fail"
+
+# The kit's rules (rounds, boards, parts) are not copied: every app runs `design-check rules` from its installed
+# @you/design-kit (~/code/design-kit/bin/design_kit.py, one copy).

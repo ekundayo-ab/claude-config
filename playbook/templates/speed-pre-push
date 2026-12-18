@@ -1,0 +1,11 @@
+#!/bin/sh
+# A push goes out only when `make check` passed on the tree of the commit being pushed: check writes that tree's
+# hash to tmp/check-ok. Commits in between need no check. Set up once per clone with `make hooks`.
+ok=$(cat "$(git rev-parse --show-toplevel)/tmp/check-ok" 2>/dev/null)
+while read -r _ sha _ _; do
+  case "$sha" in *[!0]*) ;; *) continue ;; esac  # all zeros: a branch deletion
+  [ -n "$ok" ] && [ "$(git rev-parse "$sha^{tree}")" = "$ok" ] && continue
+  echo "Refused: make check has not passed on $sha (tmp/check-ok). Run make check, then push." >&2
+  exit 1
+done
+exit 0
