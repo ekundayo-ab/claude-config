@@ -22,8 +22,8 @@
   (net/http, slog, sqlc+pgx, Postgres, goose), one binary via `//go:embed`.
 - Keep it simple. Reuse what the repo has before writing a helper.
 - Before tests, UI, forms, security or new tools: read the matching file in `~/.claude/lessons/`.
-- While building: only commands that change code or content (`make fast`: lint only). No tests.
-- No test suite before a push or deploy: push, then `make deploy`. Run a test only to diagnose one failure.
+- While building: run only the formatter and linter. Tests run in CI after the push, not while building.
+- Push, then `make deploy`. Locally, run a single test only to diagnose one failure.
 - Commit with the repo's git identity; never pass `-c user.email` or `--author`.
 - A change that touches money, sign-in or data gets `/code-review` before the push.
 - Push yourself once a feature is done.
